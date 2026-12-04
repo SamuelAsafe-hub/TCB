@@ -1,25 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
+
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Login</title>
+
+  <link rel="stylesheet" href="login.css" />
 </head>
+
 <body>
 
-  <h1>Entrar</h1>
+  <main class="login-container">
 
-  <label for="nickname">Nickname:</label><br>
-  <input id="nickname" placeholder="Seu nickname"><br><br>
+    <!-- Painel de boas-vindas -->
+    <section class="welcome-panel">
 
-  <label for="senha">Senha:</label><br>
-  <input id="senha" type="password" placeholder="Sua senha"><br><br>
+      <div class="welcome-content">
+        <h2>Bem-vindo!</h2>
 
-  <button id="btnEntrar">Entrar</button>
+        <h3>Sistema Gerenciador de Vida Pessoal</h3>
 
-  <p id="mensagem"></p>
+        <p>
+          Gerencie suas finanças, atividades
+          e organize sua vida pessoal.
+        </p>
+      </div>
 
-  <p>Não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+    </section>
+
+    <!-- Área de login -->
+    <section class="login-panel">
+
+      <div class="login-content">
+
+        <h1>Login</h1>
+
+        <label for="nickname">Nome:</label>
+
+        <input id="nickname" type="text" placeholder="Digite seu Nickname" />
+
+        <label for="senha">Senha:</label>
+
+        <input id="senha" type="password" placeholder="Digite sua Senha" />
+
+        <button id="btnEntrar">Entrar</button>
+
+        <p id="mensagem"></p>
+
+        <p class="cadastro-link">
+          Não tem conta?
+          <a href="cadastro.html">Fazer cadastro</a>
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
 
   <script src="/login.js"></script>
+
 </body>
+
 </html>

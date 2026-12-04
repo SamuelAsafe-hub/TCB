@@ -14,7 +14,7 @@ create table Atividade(
     descricao varchar(255) not null,
 	data_Atividade date not null,
     horario time not null,
-    duracao int not null,
+    duracao time not null,
 	primary key(id_Atividade),
 	constraint fk_Atividades_Usuario 
 		foreign key (id_Usuario) 

@@ -1,0 +1,145 @@
+/* Configurações gerais */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+
+  background: linear-gradient(135deg, #dceeff, #8bbff0, #4a91d0);
+
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 25px;
+}
+
+
+
+/* Container principal */
+.container {
+  background-color: #0860ad;
+
+  width: 100%;
+  max-width: 1300px;
+
+  padding: 45px 35px 25px;
+
+  border-radius: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 25px;
+}
+
+/* Título */
+h1 {
+  color: white;
+  font-size: 32px;
+  text-align: center;
+}
+
+/* Lista de atividades */
+.lista-atividades {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 25px;
+}
+
+/* Cada atividade */
+.atividade {
+  background-color: white;
+  color: #0753a0;
+
+  width: 100%;
+
+  min-height: 120px;
+
+  border-radius: 100px;
+
+  padding: 25px 45px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  gap: 5px;
+}
+
+/* Nome da atividade */
+.descricao {
+  font-size: 22px;
+  font-weight: bold;
+
+  margin-bottom: 5px;
+}
+
+/* Informações da atividade */
+.atividade p {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+/* Botão voltar */
+button {
+  background-color: white;
+  color: #58a9d7;
+
+  border: none;
+  border-radius: 30px;
+
+  width: 45%;
+  min-height: 90px;
+
+  font-size: 25px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #e8f3fc;
+  transform: scale(1.02);
+}
+
+/* Responsividade para celulares */
+@media (max-width: 600px) {
+  .container {
+    padding: 25px 15px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .atividade {
+    border-radius: 30px;
+    padding: 20px;
+  }
+
+  .descricao {
+    font-size: 19px;
+  }
+
+  .atividade p {
+    font-size: 15px;
+  }
+
+  button {
+    width: 80%;
+    min-height: 65px;
+    font-size: 21px;
+  }
+}

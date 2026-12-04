@@ -1,0 +1,295 @@
+
+/* =================================
+   CONFIGURAÇÕES GERAIS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f4f7fc;
+}
+
+/* =================================
+   CONTAINER PRINCIPAL
+================================= */
+
+.login-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* =================================
+   PAINEL DE BOAS-VINDAS
+================================= */
+
+.welcome-panel {
+    width: 65%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #064a9c,
+        #0863c5
+    );
+
+    color: white;
+}
+
+.welcome-content {
+    max-width: 750px;
+    text-align: center;
+}
+
+.welcome-content h2 {
+    font-size: clamp(45px, 6vw, 85px);
+    font-weight: 800;
+
+    margin-bottom: 15px;
+}
+
+.welcome-content h3 {
+    font-size: clamp(22px, 2.5vw, 34px);
+
+    margin-bottom: 25px;
+}
+
+.welcome-content p {
+    font-size: 17px;
+    line-height: 1.7;
+    opacity: 0.9;
+}
+
+/* =================================
+   PAINEL DE LOGIN
+================================= */
+
+.login-panel {
+    width: 35%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+
+    background: #ffffff;
+
+    border-left: 4px solid #58c5e8;
+}
+
+.login-content {
+    width: 100%;
+    max-width: 420px;
+}
+
+/* =================================
+   TÍTULO
+================================= */
+
+.login-content h1 {
+    color: #0752ad;
+
+    font-size: 48px;
+    font-weight: 800;
+
+    margin-bottom: 45px;
+}
+
+/* =================================
+   LABELS
+================================= */
+
+.login-content label {
+    display: block;
+
+    color: #222222;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    margin-bottom: 12px;
+}
+
+/* =================================
+   INPUTS
+================================= */
+
+.login-content input {
+    width: 100%;
+    height: 60px;
+
+    padding: 0 22px;
+
+    margin-bottom: 28px;
+
+    border: 2px solid #d5d9df;
+    border-radius: 35px;
+
+    background: #fafafa;
+
+    font-size: 16px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.login-content input::placeholder {
+    color: #a8adb5;
+}
+
+.login-content input:focus {
+    border-color: #0874d1;
+
+    background: #ffffff;
+
+    box-shadow: 0 0 0 4px rgba(8, 116, 209, 0.10);
+}
+
+/* =================================
+   BOTÃO
+================================= */
+
+.login-content button {
+    width: 100%;
+    height: 65px;
+
+    margin-top: 8px;
+
+    border: none;
+    border-radius: 16px;
+
+    background: linear-gradient(
+        100deg,
+        #54c4e5,
+        #0752ad
+    );
+
+    color: white;
+
+    font-size: 23px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.login-content button:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(7, 82, 173, 0.22);
+}
+
+.login-content button:active {
+    transform: scale(0.98);
+}
+
+/* =================================
+   MENSAGEM
+================================= */
+
+#mensagem {
+    text-align: center;
+
+    margin-top: 15px;
+
+    font-size: 14px;
+}
+
+/* =================================
+   LINK DE CADASTRO
+================================= */
+
+.cadastro-link {
+    margin-top: 35px;
+
+    text-align: center;
+
+    color: #555555;
+    font-size: 15px;
+}
+
+.cadastro-link a {
+    color: #0752ad;
+
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.cadastro-link a:hover {
+    text-decoration: underline;
+}
+
+/* =================================
+   RESPONSIVIDADE
+================================= */
+
+@media (max-width: 900px) {
+
+    .welcome-panel {
+        width: 50%;
+    }
+
+    .login-panel {
+        width: 50%;
+        padding: 25px;
+    }
+
+    .login-content h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .login-container {
+        flex-direction: column;
+    }
+
+    .welcome-panel {
+        width: 100%;
+        min-height: 220px;
+
+        padding: 30px 20px;
+    }
+
+    .welcome-content h2 {
+        font-size: 40px;
+    }
+
+    .welcome-content h3 {
+        font-size: 20px;
+    }
+
+    .welcome-content p {
+        font-size: 14px;
+    }
+
+    .login-panel {
+        width: 100%;
+        min-height: auto;
+
+        padding: 45px 25px;
+        border-left: none;
+    }
+
+    .login-content h1 {
+        font-size: 36px;
+        margin-bottom: 30px;
+    }
+}

@@ -1,0 +1,184 @@
+/* Configurações gerais */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+
+  background: linear-gradient(135deg, #eaf6ff, #b8d9f0, #6fa9d8);
+}
+/* Centralização */
+main {
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+}
+
+/* Painel azul */
+.formulario {
+  width: 740px;
+  max-width: 100%;
+
+  background-color: #1061ad;
+
+  padding: 20px;
+  border-radius: 20px;
+}
+
+/* Título */
+h1 {
+  width: 100%;
+  height: 132px;
+
+  background-color: white;
+  border-radius: 45px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-bottom: 12px;
+}
+
+h1 span {
+  font-size: 40px;
+  font-weight: bold;
+
+  background: linear-gradient(to right, #55b5dc, #0753aa);
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Campos */
+.campo {
+  width: 100%;
+  height: 108px;
+
+  background-color: white;
+  border-radius: 45px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 20px;
+  margin-bottom: 13px;
+}
+
+.campo label {
+  color: black;
+  font-size: 24px;
+  font-weight: bold;
+
+  margin-bottom: 5px;
+}
+
+.campo input {
+  width: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  font-size: 20px;
+  color: #333;
+}
+
+/* Organização dos botões */
+.botoes {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+
+  margin-top: 14px;
+  margin-bottom: 9px;
+}
+
+/* Botões */
+.botao {
+  width: 275px;
+  height: 132px;
+
+  background: white;
+  border: none;
+  border-radius: 45px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 38px;
+  font-weight: bold;
+
+  color: #0753aa;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+
+  transition: 0.3s;
+}
+
+/* Efeito dos botões */
+.botao:hover {
+  transform: scale(1.04);
+
+  background: linear-gradient(to right, #55b5dc, #0753aa);
+
+  color: white;
+
+  box-shadow: 0 5px 18px rgba(85, 181, 220, 0.4);
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .formulario {
+    padding: 12px;
+  }
+
+  h1 {
+    height: 90px;
+    border-radius: 30px;
+  }
+
+  h1 span {
+    font-size: 27px;
+  }
+
+  .campo {
+    height: 90px;
+    border-radius: 30px;
+    padding: 15px;
+  }
+
+  .campo label {
+    font-size: 19px;
+  }
+
+  .campo input {
+    font-size: 16px;
+  }
+
+  .botoes {
+    gap: 10px;
+  }
+
+  .botao {
+    width: 50%;
+    height: 90px;
+    font-size: 24px;
+    border-radius: 30px;
+  }
+}

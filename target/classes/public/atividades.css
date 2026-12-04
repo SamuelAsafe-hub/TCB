@@ -1,0 +1,163 @@
+/* Configurações gerais */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-color: white;
+  min-height: 100vh;
+  padding-bottom: 110px;
+}
+
+/* Cabeçalho */
+header {
+  width: 100%;
+  height: 165px;
+  background-color: #1061ad;
+  border-radius: 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+header h1 {
+  color: white;
+  font-size: 65px;
+  font-weight: bold;
+}
+
+/* Conteúdo principal */
+main {
+  min-height: calc(100vh - 275px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px;
+}
+
+/* Organização dos botões */
+.botoes {
+  display: flex;
+  flex-direction: column;
+  gap: 65px;
+
+  width: 470px;
+  max-width: 100%;
+}
+
+/* Botões principais */
+.botao {
+  width: 100%;
+  min-height: 140px;
+
+  border: none;
+  border-radius: 100px;
+
+  background: linear-gradient(to right, #55b5dc, #0753aa);
+
+  color: white;
+  font-size: 29px;
+  font-weight: bold;
+
+  text-decoration: none;
+  text-align: center;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 15px;
+
+  transition: 0.3s;
+}
+
+/* Efeito ao passar o mouse */
+.botao:hover {
+  transform: scale(1.04);
+  filter: brightness(1.1);
+}
+
+/* Barra de navegação inferior */
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 105px;
+
+  background-color: #0753aa;
+  border-radius: 45px 45px 0 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 100px;
+}
+
+/* Ícones da navegação */
+nav a {
+  width: 80px;
+  height: 80px;
+
+  background-color: white;
+  border: 2px solid black;
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 38px;
+  text-decoration: none;
+  color: black;
+
+  transition: 0.3s;
+}
+
+/* Efeito dos ícones */
+nav a:hover {
+  transform: translateY(-7px);
+  background-color: #e5f3ff;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  header {
+    height: 110px;
+  }
+
+  header h1 {
+    font-size: 42px;
+  }
+
+  main {
+    padding: 25px;
+  }
+
+  .botoes {
+    gap: 40px;
+  }
+
+  .botao {
+    min-height: 100px;
+    font-size: 22px;
+  }
+
+  nav {
+    height: 85px;
+    gap: 25px;
+  }
+
+  nav a {
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+  }
+}

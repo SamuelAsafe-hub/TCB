@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Registrar Atividade</title>
+
+    <link rel="stylesheet" href="registrarAtividade.css" />
+  </head>
+
+  <body>
+    <main>
+      <section class="formulario">
+        <h1>Registrar Atividade:</h1>
+        <form id="formAtividade">
+          <div class="campo">
+            <label for="descricao">Descrição:</label>
+            <input type="text" id="descricao" required />
+          </div>
+
+          <div class="campo">
+            <label for="data">Dia:</label>
+            <input type="date" id="data" required />
+          </div>
+
+          <div class="campo">
+            <label for="horario">Horário:</label>
+            <input type="time" id="horario" required />
+          </div>
+
+          <div class="campo">
+            <label for="duracao">Tempo (HH:MM:SS):</label>
+            <input
+              type="text"
+              id="duracao"
+              placeholder="Ex: 01:30:00"
+              required
+            />
+          </div>
+
+          <p id="mensagem"></p>
+
+          <div class="botoes">
+            <a href="atividades.html" class="botao"> Cancelar </a>
+
+            <button type="submit" class="botao">Registrar</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <script src="registrarAtividade.js"></script>
+  </body>
+</html>

@@ -9,7 +9,7 @@ public class Atividade {
     private String descricao;
     private Date data_Atividade;
     private Time horario;
-    private int duracao;
+    private Time duracao;
 
     public int getId_Atividade() {
         return id_Atividade;
@@ -51,11 +51,11 @@ public class Atividade {
         this.horario = horario;
     }
 
-    public int getDuracao() {
+    public Time getDuracao() {
         return duracao;
     }
 
-    public void setDuracao(int duracao) {
+    public void setDuracao(Time duracao) {
         this.duracao = duracao;
     }
 

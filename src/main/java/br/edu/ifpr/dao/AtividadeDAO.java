@@ -6,6 +6,10 @@ import java.sql.SQLException;
 
 import br.edu.ifpr.modelo.gest_Atividade.Atividade;
 
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
+
 public class AtividadeDAO {
 
     public void inserirAtividade(Atividade atividade) throws SQLException {
@@ -23,7 +27,7 @@ public class AtividadeDAO {
             prt.setString(2, atividade.getDescricao());
             prt.setDate(3, atividade.getData_Atividade());
             prt.setTime(4, atividade.getHorario());
-            prt.setInt(5, atividade.getDuracao());
+            prt.setTime(5, atividade.getDuracao());
 
             prt.executeUpdate();
 
@@ -38,6 +42,55 @@ public class AtividadeDAO {
 
         }
 
+    }
+
+    public List<Atividade> listarAtividadesPorUsuario(int idUsuario) throws SQLException {
+
+        // Lista que armazenará as atividades encontradas
+        List<Atividade> atividades = new ArrayList<>();
+
+        // Consulta SQL para buscar atividades de um usuário
+        String sql = """
+                    SELECT *
+                    FROM Atividade
+                    WHERE id_Usuario = ?
+                    ORDER BY data_Atividade DESC, horario DESC
+                """;
+
+        // Conecta ao banco e executa a consulta
+        try (
+                Connection conexao = Conexao.getInstancia().conectar();
+
+                PreparedStatement stmt = conexao.prepareStatement(sql)) {
+
+            // Preenche o ? com o ID do usuário
+            stmt.setInt(1, idUsuario);
+
+            // Executa a consulta
+            try (ResultSet rs = stmt.executeQuery()) {
+
+                // Percorre todos os resultados encontrados
+                while (rs.next()) {
+
+                    // Cria um objeto para representar a atividade
+                    Atividade atividade = new Atividade();
+
+                    // Preenche os dados da atividade
+                    atividade.setId_Atividade(rs.getInt("id_Atividade"));
+                    atividade.setId_Usuario(rs.getInt("id_Usuario"));
+                    atividade.setDescricao(rs.getString("descricao"));
+                    atividade.setData_Atividade(rs.getDate("data_Atividade"));
+                    atividade.setHorario(rs.getTime("horario"));
+                    atividade.setDuracao(rs.getTime("duracao"));
+
+                    // Adiciona a atividade na lista
+                    atividades.add(atividade);
+                }
+            }
+        }
+
+        // Retorna todas as atividades encontradas
+        return atividades;
     }
 
 }

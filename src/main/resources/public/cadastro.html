@@ -1,28 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
+
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Cadastro</title>
+
+  <link rel="stylesheet" href="cadastro.css" />
 </head>
+
 <body>
 
-  <h1>Cadastrar</h1>
-  <form id="formCadastro">
+  <main class="cadastro-container">
 
-  <label for="nickname">Nickname:</label><br>
-  <input id="nickname" placeholder="Cadastre um nickname"><br><br>
+    <section class="cadastro-card">
 
-  <label for="senha">Senha:</label><br>
-  <input id="senha" type="password" placeholder="Cadastre sua senha"><br><br>
+      <h1>Criar conta</h1>
 
-  <button id="btnCadastrar">Cadastrar</button>
+      <p class="subtitulo">
+        Cadastre-se para começar a organizar sua vida.
+      </p>
 
-  <p id="mensagem"></p>
+      <form id="formCadastro">
 
-  </form>
+        <label for="nickname">Nome:</label>
 
-  <p>Já possui conta? <a href="login.html">Fazer Login</a></p>
+        <input id="nickname" type="text" placeholder="Cadastre seu Nickname" />
+
+        <label for="senha">Senha:</label>
+
+        <input id="senha" type="password" placeholder="Cadastre sua Senha" />
+
+        <button id="btnCadastrar" type="submit">
+          Cadastrar
+        </button>
+
+        <p id="mensagem"></p>
+
+      </form>
+
+      <p class="login-link">
+        Já possui conta?
+        <a href="login.html">Fazer Login</a>
+      </p>
+
+    </section>
+
+  </main>
 
   <script src="cadastrar.js"></script>
+
 </body>
+
 </html>

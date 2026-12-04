@@ -13,7 +13,7 @@ public class UsuarioDAO {
         String sql = "INSERT INTO Usuario(nickname, senha) VALUES (?,?)";
 
         try (Connection conexao = Conexao.getInstancia().conectar();
-             PreparedStatement prt = conexao.prepareStatement(sql)) {
+                PreparedStatement prt = conexao.prepareStatement(sql)) {
 
             prt.setString(1, usuario.getNickname());
             prt.setString(2, usuario.getSenha());
@@ -22,6 +22,55 @@ public class UsuarioDAO {
 
         } catch (SQLException e) {
             throw new SQLException("Erro ao inserir usuário: " + e.getMessage(), e);
+        }
+    }
+
+    //
+    public boolean verificarLogin(String nickname, String senha) throws SQLException {
+
+        String sql = "SELECT * FROM Usuario WHERE nickname = ? AND senha = ?";
+
+        try (Connection conexao = Conexao.getInstancia().conectar();
+                PreparedStatement prt = conexao.prepareStatement(sql)) {
+
+            prt.setString(1, nickname);
+            prt.setString(2, senha);
+
+            try (var resultado = prt.executeQuery()) {
+
+                return resultado.next();
+
+            }
+
+        } catch (SQLException e) {
+            throw new SQLException("Erro ao verificar login: " + e.getMessage(), e);
+        }
+    }
+
+    //
+    public int buscarIdUsuario(String nickname, String senha) throws SQLException {
+
+        String sql = "SELECT id_Usuario FROM Usuario WHERE nickname = ? AND senha = ?";
+
+        try (Connection conexao = Conexao.getInstancia().conectar();
+                PreparedStatement prt = conexao.prepareStatement(sql)) {
+
+            prt.setString(1, nickname);
+            prt.setString(2, senha);
+
+            try (var resultado = prt.executeQuery()) {
+
+                if (resultado.next()) {
+
+                    return resultado.getInt("id_Usuario");
+
+                }
+
+                return 0;
+            }
+
+        } catch (SQLException e) {
+            throw new SQLException("Erro ao buscar ID do usuário: " + e.getMessage(), e);
         }
     }
 }
